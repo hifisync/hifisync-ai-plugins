@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "hifisync": {
+      "type": "http",
+      "url": "https://hifisync.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "mixed",
+            "authorizationUrl": "https://hifisync.com/oauth/authorize",
+            "tokenUrl": "https://hifisync.com/oauth/token",
+            "registrationUrl": "https://hifisync.com/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}

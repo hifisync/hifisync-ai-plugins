@@ -1,0 +1,35 @@
+{
+  "name": "hifisync",
+  "displayName": "HiFiSync",
+  "version": "1.0.0",
+  "description": "Source-cited hi-fi component data and deterministic pairing checks from HiFiSync: find amplifiers, speakers, DACs and subwoofers, compare them, check whether an amplifier drives a pair of speakers at your listening distance, and, once you connect your HiFiSync account, read your saved systems, rooms and favourites. Its tools only read.",
+  "author": {
+    "name": "HiFiSync",
+    "email": "hello@hifisync.com",
+    "url": "https://hifisync.com"
+  },
+  "homepage": "https://hifisync.com/agent-setup.md",
+  "license": "MIT",
+  "keywords": [
+    "hi-fi",
+    "hifi",
+    "audiophile",
+    "stereo",
+    "speakers",
+    "loudspeakers",
+    "amplifier",
+    "integrated amplifier",
+    "DAC",
+    "subwoofer",
+    "room acoustics",
+    "audio equipment",
+    "system matching",
+    "speaker impedance",
+    "sensitivity"
+  ],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://hifisync.com/agent-setup.md",
+  "supportUrl": "https://hifisync.com/agent-setup.md",
+  "privacyPolicyUrl": "https://hifisync.com/privacy",
+  "termsOfServiceUrl": "https://hifisync.com/terms"
+}

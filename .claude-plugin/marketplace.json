@@ -1,0 +1,20 @@
+{
+  "name": "hifisync",
+  "owner": {
+    "name": "HiFiSync",
+    "email": "hello@hifisync.com",
+    "url": "https://hifisync.com"
+  },
+  "metadata": {
+    "description": "HiFiSync plugins for AI assistants.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "hifisync",
+      "source": "./plugins/hifisync",
+      "description": "Source-cited hi-fi component data and deterministic pairing checks from HiFiSync: find amplifiers, speakers, DACs and subwoofers, compare them, check whether an amplifier drives a pair of speakers at your listening distance, and, once you connect your HiFiSync account, read your saved systems, rooms and favourites. Its tools only read.",
+      "version": "1.0.0"
+    }
+  ]
+}

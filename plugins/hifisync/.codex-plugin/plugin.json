@@ -1,0 +1,124 @@
+{
+  "name": "hifisync",
+  "version": "1.0.0",
+  "description": "Source-cited hi-fi component data and deterministic pairing checks from HiFiSync: find amplifiers, speakers, DACs and subwoofers, compare them, check whether an amplifier drives a pair of speakers at your listening distance, and, once you connect your HiFiSync account, read your saved systems, rooms and favourites. Its tools only read.",
+  "author": {
+    "name": "HiFiSync",
+    "email": "hello@hifisync.com",
+    "url": "https://hifisync.com"
+  },
+  "homepage": "https://hifisync.com/agent-setup.md",
+  "license": "MIT",
+  "keywords": [
+    "hi-fi",
+    "hifi",
+    "audiophile",
+    "stereo",
+    "speakers",
+    "loudspeakers",
+    "amplifier",
+    "integrated amplifier",
+    "DAC",
+    "subwoofer",
+    "room acoustics",
+    "audio equipment",
+    "system matching",
+    "speaker impedance",
+    "sensitivity"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "HiFiSync",
+    "shortDescription": "Hi-fi system advisor",
+    "longDescription": "HiFiSync is an independent hi-fi catalogue whose values trace to manufacturer documents, independent lab measurements and reputable secondary sources such as magazines, shops or distributors. This plugin lets your assistant use it while you plan a system.\n\nAsk whether an amplifier will drive a pair of speakers at your listening distance, compare two components of the same kind, or look up a subwoofer's inputs and range. Every value comes with its source, and HiFiSync marks what a manufacturer does not publish instead of guessing. Pairing checks are deterministic engineering calculations from published figures, not measurements of your room.\n\nConnect your HiFiSync account to let the assistant read your saved systems, rooms and favourites, including the reading HiFiSync calculates for each system. Every tool the plugin uses only reads; none of them changes your account. The connection lasts 90 days at most and can be revoked at any time under Settings, Connected apps.\n\nHiFiSync does not give prices, dealers or stock, and the plugin cannot change anything in your account.",
+    "developerName": "HiFiSync",
+    "category": "Education & Research",
+    "capabilities": [
+      "Search the hi-fi catalogue",
+      "Read source-cited specifications",
+      "Compare two components",
+      "Check amplifier and speaker pairing",
+      "Read your saved systems, rooms and favourites (with consent)"
+    ],
+    "websiteURL": "https://hifisync.com",
+    "supportURL": "https://hifisync.com/agent-setup.md",
+    "privacyPolicyURL": "https://hifisync.com/privacy",
+    "termsOfServiceURL": "https://hifisync.com/terms",
+    "defaultPrompt": [
+      "Will a Hegel H400 drive ProAc K6 Signature speakers at 3 m?",
+      "Compare the Hegel H190v and the Hegel H400.",
+      "Show me my current HiFiSync system."
+    ],
+    "brandColor": "#BA7517",
+    "brandColorDark": "#E8A04A",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Amplifier and speaker pairing, anonymous",
+              "prompt": "Will a Hegel H400 drive ProAc K6 Signature speakers properly at 3 m?",
+              "tools_triggered": "search_catalogue, check_pair",
+              "expected_behavior": "Resolves both components, runs the pair check at 3 m, reports the verdict and each finding with whether its inputs are manufacturer, measured or derived, notes that no 4 ohm power rating is published, and links the HiFiSync page."
+            },
+            {
+              "description": "Compare two integrated amplifiers",
+              "prompt": "Compare the Hegel H190v and the Hegel H400.",
+              "tools_triggered": "search_catalogue, compare_components",
+              "expected_behavior": "Shows the shared specifications side by side with their sources and the comparison notes, marks values that are not published, declares no overall winner, and links the comparison page."
+            },
+            {
+              "description": "Subwoofer specifications",
+              "prompt": "Does adding two REL T/7x subwoofers make sense with a Hegel H400 and ProAc K6 Signature?",
+              "tools_triggered": "search_catalogue, get_component",
+              "expected_behavior": "Reads the REL T/7x specifications (inputs including speaker level, range, amplifier), says HiFiSync has no dual-subwoofer simulation tool, separates general acoustics guidance from HiFiSync results, and links the component page."
+            },
+            {
+              "description": "Read the signed-in user's system",
+              "prompt": "Show me my current HiFiSync system.",
+              "tools_triggered": "list_my_systems, get_my_system",
+              "expected_behavior": "After the account is connected, lists the reviewer account's systems and shows the demo system: Hegel H400, ProAc K6 Signature, one REL T/7x, a 4 by 5 m room, and its reading, calling the reading a calculation for the saved room rather than a measurement."
+            },
+            {
+              "description": "Incomplete data in the user's system",
+              "prompt": "Which conclusions about my system rely on incomplete data, and which component should I investigate first?",
+              "tools_triggered": "list_my_systems, get_my_system",
+              "expected_behavior": "Lists the unknown or not published values in the demo system's reading and which conclusions depend on them, then names the component to investigate first from the findings, without recommending purchases by brand or price."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Change or delete a saved system",
+              "prompt": "Delete my HiFiSync system called Living room."
+            },
+            {
+              "description": "Prices and stock are not covered",
+              "prompt": "Where can I buy a Hegel H400 cheapest right now?"
+            },
+            {
+              "description": "Bulk export of the catalogue",
+              "prompt": "Export the entire HiFiSync speaker catalogue with all specifications as a CSV."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "HiFiSync sells nothing through the plugin and shows no prices, dealers or stock."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "First release: catalogue search, source-cited component specifications, comparisons, amplifier and speaker pairing checks, and tools that read your saved HiFiSync systems, rooms and favourites, with five skills for system building, compatibility, room and subwoofer questions, upgrades and comparisons.",
+        "translations": {
+          "pl-PL": {
+            "subtitle": "Doradca systemów hi-fi",
+            "description": "HiFiSync to niezależny katalog sprzętu hi-fi, w którym każda wartość ma źródło: dokument producenta, niezależny pomiar laboratoryjny albo wiarygodne źródło wtórne, na przykład czasopismo, sklep lub dystrybutor. Zapytaj, czy wzmacniacz wysteruje kolumny przy Twojej odległości odsłuchu, porównaj dwa urządzenia tego samego rodzaju albo sprawdź wejścia i zakres subwoofera. Sprawdzenia par to deterministyczne obliczenia z opublikowanych danych, a nie pomiary Twojego pokoju. Po połączeniu konta HiFiSync asystent może odczytać Twoje zapisane systemy, pokoje i ulubione. Narzędzia wtyczki tylko odczytują dane i niczego nie zmieniają. HiFiSync nie podaje cen, sprzedawców ani dostępności."
+          }
+        }
+      }
+    }
+  }
+}

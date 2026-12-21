@@ -1,0 +1,20 @@
+{
+  "name": "hifisync",
+  "interface": {
+    "displayName": "HiFiSync"
+  },
+  "plugins": [
+    {
+      "name": "hifisync",
+      "source": {
+        "source": "local",
+        "path": "./plugins/hifisync"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Education & Research"
+    }
+  ]
+}
