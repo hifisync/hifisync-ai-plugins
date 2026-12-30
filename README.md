@@ -38,6 +38,7 @@ Codex:
 
 ```bash
 codex plugin marketplace add hifisync/hifisync-ai-plugins
+codex plugin add hifisync@hifisync
 ```
 
 Claude and ChatGPT: install HiFiSync from the assistant's directory once it is listed there. Until then, add `https://hifisync.com/mcp` as a custom connector (https://hifisync.com/agent-setup.md).
